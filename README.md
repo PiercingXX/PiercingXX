@@ -10,55 +10,16 @@
 </p>
 
 <p align="center">
-  <a href="#regia engine">Regia Engine</a> ·
   <a href="#linux">Linux</a> ·
   <a href="#phone">Phone</a> ·
   <a href="#local-ai--self-hosting">Local AI</a> ·
+  <a href="#games--engine">Games &amp; engine</a> ·
   <a href="#odds--ends">Odds &amp; ends</a>
 </p>
 
-I like a simple, clean UI on a reproducible Linux ecosystem, with customizations that make sense and remove friction. Most of what's below runs on hardware I own and talks to my local-first AI for the whole house. Right now I'm building a game engine, the tools around it, and the game it exists to ship.
+**Currently working on:** the XX Linux phone (shell plus 18 apps, now running on real hardware), air-gpu (huge MoE models from NVMe on one RTX 5090), and Regia Engine with the game it exists to ship, Direct Order 27.
 
----
-
-## Regia Engine
-
-**An agent-native, editor-first 3D game engine, written entirely in Rust.** Linux, Windows, and Android.
-
-- **Agent-native.** Humans and AI agents get the same capabilities: edit, play, test, see, build. Every editor feature is also an agent tool over MCP, with undo, staged review, and an audit log. All authored data is plain text.
-- **Editor-first.** Dockable editor, play-in-editor, content browser, prefabs, physically based renderer, animation graphs, code hot reload.
-- **Built for deterministic sims.** Games that run their own lockstep, rollback, or server-authoritative simulation get a supported bridge, not a workaround.
-- **Rust all the way down.** Engine, editor, tools, and gameplay. No scripting VM. wgpu (Vulkan / DX12), Rapier physics, Kira audio, an ECS core.
-
-### The tools around it
-Regia Engine Tools, private for now. Same rules as the engine: local-first, agents and humans through the same door.
-
-- **Tincal**: a 3D asset studio built on Regia Engine. Concept art to modular, rigged, game-ready assets, and everything around that.
-  - **Concept:** text-to-concept, prompted edits, inpainting, turnaround and exploded-view sheets. An approved concept becomes an asset spec. No export step.
-  - **Part kits, not blobs:** every asset is reusable parts with connectors, joints, sockets, damage states down to the wreck, and physics metadata, at real-world scale. Each new asset grows the part library.
-  - **Library ingest:** point it at any asset library. It inventories, classifies, and batch-conforms what it finds to a faction's palette, scale, and budgets.
-  - **Designer-first:** everything works by hand with AI off. A manual fix is locked so a rerun keeps it, and becomes an example the AI learns from.
-  - **One command layer:** the desktop app, the CLI, the MCP server, and a voice-capable chat all call the same commands. Agents never get a capability the UI lacks.
-  - Local models by default. The foundation is built; the generation pipeline is next.
-- **Lodestone**: an AI-run story engine and lore keeper. Agents extract the lore, keep continuity, and draft; I review from an nvim-style cockpit and sign canon with a real key. The universe is plain YAML and Markdown.
-- **Red-Rouge**: an AI director for Regia Engine games. Match records in; trailers, teasers, Shorts, and long-form out, published on a schedule.
-  - **Replay-native:** every gameplay shot is re-rendered from the deterministic match record with the game's real renderer. Any camera, any aspect. Slow motion comes from re-simulation, never interpolation. Vertical is framed natively, never cropped.
-  - **AI proposes, I pick:** each match is reconstructed into a story, scene proposals, and camera treatments, all rendered ahead as previews. I pick scenes from my phone; it cuts the edit to the detected beat of its own generated track.
-  - **Honest footage:** every shot carries its source and a tier: captured, replay, enhanced, or generated. A cut labeled gameplay contains only real gameplay.
-  - **Publish and learn:** approved cuts go to YouTube, Reels, and TikTok on a calendar, oldest match first. My picks, verdicts, and analytics train the ranker. Nothing goes public without my OK.
-  - The local farm renders, scores the music, and runs QA. The engine-free half is built; the rest lands with the engine hooks.
-
-### The game it ships
-**Direct Order 27**: hover-tank strategy and first-person combat on Europa and Mars. Hard sci-fi FPS/RTS, multiplayer only.
-
-> In 2041 an automated alien mining ship arrived at Saturn and began stripping the solar system for an alloy nothing in nature makes. Humanity shot one hull down. Its escape pod reached Earth, hid in our infrastructure, and helped us destroy the rest. By 2161 that alloy is the most valuable thing in the solar system, there's a fixed amount of it, and the machines' masters are coming back. Four factions fight over the wrecks under Direct Order 27: collect all of it, by any means necessary.
-
-- **Command and fight at the same time.** Pilot your own hover tank, build a base, give orders from the cockpit.
-- **Four factions**, each with its own roster, history, and doctrine. Pilots fight in printed clones over a live link. Run out of clones and you're out.
-- **Netcode first.** Bit-identical across operating systems, so replays are exact. 16 players by design, 32 on a dedicated host.
-- **Hard science.** Every capability has a mechanism someone could explain.
-
-In closed alpha. Steam comes after it's stable and the asset list fills out. Shipping it is Regia Engine's finish line.
+I like a simple, clean UI on a reproducible Linux ecosystem, with customizations that make sense and remove friction. Most of what's below runs on hardware I own and talks to my local-first AI for the whole house.
 
 ---
 
@@ -97,7 +58,11 @@ Drivers and scripts for hardware the kernel forgot, shipped with the installer:
 
 The phone market is two bad options. Linux phones are a third, for different reasons: underdeveloped, buggy, and underfunded. *For now.*
 
-- **[XX-Linux-Phone](https://github.com/PiercingXX/XX-Linux-Phone)**: a complete, minimal phone for Linux. The **XX-WM** shell plus the apps: contacts, a dialer with call screening and spam blocking, SMS/MMS, calendar, email, notes, files, clock, weather, 2FA, vitals, audiobooks, a driving screen, on-device live captions, Nearby Share (LocalSend compatible), and self-hosted Find My Device.
+- **[XX-Linux-Phone](https://github.com/PiercingXX/XX-Linux-Phone)**: a complete, minimal phone for Linux. The **XX-WM** shell (home, app drawer, shade, lock screen, calls, notifications, privacy, screen time) plus 18 apps, each its own self-contained project:
+  - **Comms:** contacts, a dialer with call screening and spam blocking, SMS/MMS, Gmail with offline outbox and snooze, Nearby Share (LocalSend compatible)
+  - **Daily:** calendar, notes (plain Markdown files), files, clock and alarms, calculator, weather, offline 2FA codes
+  - **Self-hosted:** vitals, audiobooks, Find My Device
+  - **Everything else:** on-device live captions and call transcription, a driving screen for a car mount, a YouTube Music player (spec and scaffold)
   - Text-first, gesture-driven, AMOLED black, Space Mono. No icon grids, anywhere.
   - Python + GTK4/libadwaita on phoc. postmarketOS, Mobian, FuriOS.
   - Maps, camera, and photos are next.
@@ -108,9 +73,23 @@ My daily is a Pixel 9 Pro on GrapheneOS running the Android versions of the same
 
 ## Local AI & self-hosting
 
+- **[air-gpu](https://github.com/PiercingXX/air-gpu)**: an off-the-shelf GPU box that runs huge mixture-of-experts models by streaming expert weights from NVMe, with one RTX 5090 caching the hot ones. Serves every device on the network; meant to grow into a remote GPU over Wi-Fi 7. Early: the engine runs, the target hardware isn't built yet, and every number is a labelled estimate.
 - **[xx-stack](https://github.com/PiercingXX/xx-stack)**: let your local AI use every computer you own. Agent contracts, routing policy, an MCP server, and a local inference control plane over Tailscale. Cloud APIs are off unless you switch them on.
 - **[free-opencode-hermes](https://github.com/PiercingXX/free-opencode-hermes)**: a local proxy so OpenCode (and Hermes-Agent) can run from the terminal against providers you already have keys for, or models on machines you own. Keys stay in the proxy, not in the agent.
 - **[tailscale-protonvpn-exitnode](https://github.com/PiercingXX/tailscale-protonvpn-exitnode)**: a Tailscale exit node that tunnels out through ProtonVPN. One docker-compose file.
+
+---
+
+## Games & engine
+
+**Regia Engine** (private): an agent-native, editor-first 3D game engine written entirely in Rust. Linux, Windows, and Android. Humans and AI agents get the same capabilities over MCP, with undo, staged review, and an audit log. Built for deterministic sims. No scripting VM.
+
+The tools around it are private too, and share its rules: local-first, agents and humans through the same door.
+- **Tincal**: concept art to modular, rigged, game-ready 3D assets, built from reusable part kits.
+- **Lodestone**: an AI-run story engine and lore keeper. The universe is plain YAML and Markdown.
+- **Red-Rouge**: an AI director that turns match records into trailers, teasers, and Shorts, re-rendered from the deterministic replay. Nothing goes public without my OK.
+
+**Direct Order 27** (private, closed alpha): hard sci-fi hover-tank strategy and first-person combat on Europa and Mars. Four factions fight over the wrecks of an alien mining ship. Multiplayer only, with bit-identical netcode across operating systems. Steam comes after it's stable. Shipping it is Regia Engine's finish line.
 
 ---
 
@@ -132,15 +111,6 @@ My daily is a Pixel 9 Pro on GrapheneOS running the Android versions of the same
 - **Defaults with a spine:** opinions included at no extra charge.
 
 Yes, it's opinionated. That's why it's good.
-
-**Stack**
-- Rust for the engine and the game
-- Kotlin + Jetpack Compose on Android; Python + GTK4/libadwaita on Linux phones
-- FastAPI for house servers, Go when the binary *is* the product
-- Bash. It's a love language; put it everywhere you can
-- Python when you have to
-- kitty, Yazi, Neovim, tmux is a must
-- Docker/Compose, NVIDIA + CUDA, SGLang, Wyoming/Home Assistant, Tailscale
 
 ---
 

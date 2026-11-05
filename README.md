@@ -17,7 +17,7 @@
   <a href="#odds--ends">Odds &amp; ends</a>
 </p>
 
-**Currently working on:** the XX Linux phone (shell plus 18 apps, now running on real hardware), air-gpu (huge MoE models from NVMe on one RTX 5090), and Regia Engine with the game it exists to ship, Direct Order 27.
+**Currently working on:** the XX Linux phone (shell plus 18 apps, now running on real hardware) and Regia Engine with the game it exists to ship, Direct Order 27.
 
 I like a simple, clean UI on a reproducible Linux ecosystem, with customizations that make sense and remove friction. Most of what's below runs on hardware I own and talks to my local-first AI for the whole house.
 
@@ -73,7 +73,6 @@ My daily is a Pixel 9 Pro on GrapheneOS running the Android versions of the same
 
 ## Local AI & self-hosting
 
-- **[air-gpu](https://github.com/PiercingXX/air-gpu)**: an off-the-shelf GPU box that runs huge mixture-of-experts models by streaming expert weights from NVMe, with one RTX 5090 caching the hot ones. Serves every device on the network; meant to grow into a remote GPU over Wi-Fi 7. Early: the engine runs, the target hardware isn't built yet, and every number is a labelled estimate.
 - **[xx-stack](https://github.com/PiercingXX/xx-stack)**: let your local AI use every computer you own. Agent contracts, routing policy, an MCP server, and a local inference control plane over Tailscale. Cloud APIs are off unless you switch them on.
 - **[free-opencode-hermes](https://github.com/PiercingXX/free-opencode-hermes)**: a local proxy so OpenCode (and Hermes-Agent) can run from the terminal against providers you already have keys for, or models on machines you own. Keys stay in the proxy, not in the agent.
 - **[tailscale-protonvpn-exitnode](https://github.com/PiercingXX/tailscale-protonvpn-exitnode)**: a Tailscale exit node that tunnels out through ProtonVPN. One docker-compose file.

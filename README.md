@@ -18,7 +18,7 @@
   <a href="#odds--ends">Odds &amp; ends</a>
 </p>
 
-**Currently working on:** SpheniscaOS (the XX-WM shell plus 18 apps, now running on real hardware), Regia Engine with the game it exists to ship, Direct Order 27, and BZ-28.
+**Currently working on:** SpheniscaOS (the XX-WM shell plus 18 apps, now running on real hardware), Regia Engine with a game to ship, Direct Order 27.
 
 I like a simple, clean UI on a reproducible Linux ecosystem, with customizations that make sense and remove friction. Most of what's below runs on hardware I own and talks to my local-first AI for the whole house.
 

@@ -13,7 +13,7 @@
   <a href="#organizations">Organizations</a> ·
   <a href="#linux">Linux</a> ·
   <a href="#phone">Phone</a> ·
-  <a href="#games--engine">Games &amp; engine</a> ·
+  <a href="#games--engine">Games &amp; engine</a>
 </p>
 
 

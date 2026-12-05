@@ -17,7 +17,7 @@
 </p>
 
 
-I like a simple, clean UI on a reproducible Linux ecosystem, with customizations that make sense and remove friction. Most of what's below runs on hardware I own and talks to my local-first AI for the whole house.
+I like a simple, clean UI on a reproducible Linux or BSD ecosystem, with customizations that make sense and remove friction. Most of what's below runs on hardware I own and talks to my local-first AI for the whole house.
 
 ---
 
